@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《女神降臨：完美蛻變》全功能互動原型 v2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #fff5f8;
+      --bg-card: #ffffff;
+      --bg-sub: #ffe4ee;
+      --text-main: #2d1b24;
+      --accent: #ff4d8d;
+      --accent-hover: #e63977;
+      --border-color: #fbcfe0;
+    }
+
+    body.dark-mode {
+      --bg-main: #0f1115;
+      --bg-card: #1a1d24;
+      --bg-sub: #252a34;
+      --text-main: #f3f4f6;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border-color: #2e3440;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-card { background-color: var(--bg-card); border: 1px solid var(--border-color); }
+    .theme-sub { background-color: var(--bg-sub); }
+    .theme-accent-bg { background-color: var(--accent); color: #ffffff; }
+    .theme-accent-bg:hover { background-color: var(--accent-hover); }
+    .theme-accent-text { color: var(--accent); }
+    .theme-border { border-color: var(--border-color); }
+
+    .ring-light-active {
+      box-shadow: inset 0 0 40px 18px rgba(255, 255, 255, 0.95), 0 0 30px rgba(255, 255, 255, 0.85);
+      border: 8px solid #ffffff !important;
+    }
+
+    .comic-frame {
+      border: 3px solid var(--text-main);
+      box-shadow: 5px 5px 0px var(--accent);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="theme-card sticky top-0 z-50 px-4 py-3 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl" id="brand-icon">🌸</span>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">女神降臨：完美蛻變 <span class="text-xs font-normal opacity-60">v2.0 Full</span></h1>
+          <p class="text-xs opacity-70">True Beauty: AI Diagnosis · WebRTC AR Mirror · Co-Beauty</p>
+        </div>
+      </div>
+
+      <button onclick="toggleTheme()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold theme-sub border theme-border cursor-pointer">
+        <span id="theme-toggle-text">🌸 女神粉紅 UI</span>
+        <i class="fa-solid fa-repeat"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 6 大核心模組導覽 -->
+  <nav class="theme-card border-b theme-border overflow-x-auto no-scrollbar">
+    <div class="max-w-6xl mx-auto flex px-2">
+      <button onclick="switchTab(0)" id="tab-btn-0" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 theme-accent-text border-current">0. AI 深度診斷</button>
+      <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent opacity-70">1. 蛻變日記</button>
+      <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent opacity-70">2. WebRTC 智慧魔鏡</button>
+      <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent opacity-70">3. AI 隨身顧問</button>
+      <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent opacity-70">4. 新春交流牆</button>
+      <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent opacity-70">5. 我的檔案</button>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
+
+    <!-- ==================== 0. AI 深度診斷 ==================== -->
+    <section id="tab-0" class="tab-content space-y-6">
+      <div class="theme-card rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold theme-sub theme-accent-text">0.1 本地端隱私運算聲明</span>
+          <span class="text-xs opacity-70"><i class="fa-solid fa-shield-halved mr-1"></i>骨相與身型數據僅存於本機 LocalStorage</span>
+        </div>
+        <h2 class="text-xl font-bold mb-4">0.2 AI 骨相、四季色彩與身型比例掃描</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl theme-sub">
+            <label class="block text-xs font-bold mb-2">四季色彩基因</label>
+            <select id="diag-skin" onchange="updateDiagnosis()" class="w-full p-2.5 rounded-lg theme-card text-sm">
+              <option value="summer">夏季冷柔型（粉調冷白 / 橄欖冷皮）</option>
+              <option value="spring">春季暖亮型（象牙暖白 / 蜜桃調）</option>
+              <option value="autumn">秋季暖深型（自然小麥 / 暖黃調）</option>
+              <option value="winter">冬季冷豔型（高對比冷白 / 酷感深膚）</option>
+            </select>
+          </div>
+          <div class="p-4 rounded-xl theme-sub">
+            <label class="block text-xs font-bold mb-2">眼型與五官結構</label>
+            <select id="diag-eye" onchange="updateDiagnosis()" class="w-full p-2.5 rounded-lg theme-card text-sm">
+              <option value="inner">內雙 / 單眼皮（適合消腫漸層與眼瞼下至）</option>
+              <option value="double">開扇形雙眼皮（適合自然拉長眼尾）</option>
+              <option value="sharp">深邃立體骨相（適合歐美混血或男神劍眉）</option>
+            </select>
+          </div>
+          <div class="p-4 rounded-xl theme-sub">
+            <label class="block text-xs font-bold mb-2">身型比例類型</label>
+            <select id="diag-body" onchange="updateDiagnosis()" class="w-full p-2.5 rounded-lg theme-card text-sm">
+              <option value="pear">梨形身材（上窄下寬，適合高腰與視覺上移）</option>
+              <option value="rect">H型直筒（線條俐落，適合層次疊穿與腰帶）</option>
+              <option value="inverted">倒三角/寬肩（適合V領與垂墜感下身）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 0.3 命定美學處方籤 -->
+        <div class="comic-frame rounded-2xl p-6 theme-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3 mb-4">
+            <h3 class="font-bold text-lg"><i class="fa-solid fa-wand-magic-sparkles theme-accent-text mr-2"></i>0.3 命定美學處方籤</h3>
+            <span class="text-xs font-bold px-3 py-1 rounded-full theme-accent-bg" id="diag-badge">韓系清冷千金風</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-xs font-bold opacity-70 mb-2">專屬命定色卡（點擊色塊可複製色碼）</h4>
+              <div class="grid grid-cols-4 gap-2 mb-3" id="diag-palette"></div>
+              <div class="text-xs text-red-400 font-semibold mb-3" id="diag-avoid"></div>
+              <p class="text-sm leading-relaxed" id="diag-makeup-advice"></p>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl theme-sub">
+                <strong>💇‍♀️ 命定髮型推薦：</strong> <span id="diag-hair"></span>
+              </div>
+              <div class="p-3.5 rounded-xl theme-sub">
+                <strong>👗 身型穿搭處方：</strong> <span id="diag-outfit"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. 蛻變日記 (Story Mode) ==================== -->
+    <section id="tab-1" class="tab-content hidden space-y-6">
+      <div class="theme-card rounded-2xl p-6">
+        <h2 class="text-xl font-bold mb-4">1.1 雙主線與愛豆線切換器</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="renderEpisodes('jugyeong')" id="story-btn-jugyeong" class="story-btn p-4 rounded-xl border-2 theme-border theme-sub text-left cursor-pointer">
+            <div class="text-2xl mb-1">👩🏻</div>
+            <div class="font-bold">朱靜女神線</div>
+            <div class="text-xs opacity-75 mt-1">從素顏自卑到校園女神，掌握無瑕底妝與氛圍感捲髮。</div>
+          </button>
+          <button onclick="renderEpisodes('suho')" id="story-btn-suho" class="story-btn p-4 rounded-xl border-2 border-transparent theme-card text-left cursor-pointer">
+            <div class="text-2xl mb-1">👦🏻</div>
+            <div class="font-bold">修豪校草線</div>
+            <div class="text-xs opacity-75 mt-1">高冷學霸的極簡理容術：野生眉修飾、控油素顏霜與學院穿搭。</div>
+          </button>
+          <button onclick="renderEpisodes('seojun')" id="story-btn-seojun" class="story-btn p-4 rounded-xl border-2 border-transparent theme-card text-left cursor-pointer">
+            <div class="text-2xl mb-1">🏍️</div>
+            <div class="font-bold">書竣愛豆線</div>
+            <div class="text-xs opacity-75 mt-1">舞台魅力與街頭潮流：冷感小煙燻、濕髮造型與皮衣疊穿。</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="theme-card rounded-2xl p-6">
+        <h2 class="text-xl font-bold mb-4">1.2 跨國界與場合劇情副本（動態題庫）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="episode-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WebRTC 智慧魔鏡 ==================== -->
+    <section id="tab-2" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="theme-card rounded-2xl p-5 space-y-5">
+          <div>
+            <h3 class="font-bold text-sm mb-2">2.1 今天要去哪？（場合秒選）</h3>
+            <div class="flex flex-wrap gap-2" id="occasion-list"></div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm mb-2">跨國流派切換</h3>
+            <div class="flex flex-wrap gap-2" id="style-list"></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+            <div class="font-bold text-amber-500 mb-1"><i class="fa-solid fa-cloud-rain mr-1"></i>天氣濕度連動（基隆市 85% 濕度）</div>
+            <p class="opacity-85">偵測到高濕度天氣，已自動插入：<strong>「T字蜜粉烘焙定妝」</strong>與<strong>「眉毛雨衣防護」</strong>導引。</p>
+          </div>
+
+          <div class="p-3 rounded-xl theme-sub text-xs space-y-1.5">
+            <div class="font-bold theme-accent-text">★ 2.3 妝髮穿搭一體化導引</div>
+            <p id="ar-combo-summary"></p>
+            <p class="opacity-75" id="ar-hair-outfit-tip"></p>
+          </div>
+        </div>
+
+        <!-- 右側真實前鏡頭 AR 魔鏡 -->
+        <div class="lg:col-span-2 theme-card rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span id="cam-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+              <span class="font-bold text-sm" id="mirror-title">AR 模擬魔鏡 · 🇰🇷 韓系水光</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleCamera()" id="cam-btn" class="px-3 py-1 rounded-full text-xs font-bold theme-accent-bg cursor-pointer">
+                <i class="fa-solid fa-camera mr-1"></i>開啟真實鏡子鏡頭
+              </button>
+              <button onclick="toggleRingLight()" id="ring-btn" class="px-3 py-1 rounded-full text-xs font-bold theme-sub cursor-pointer">
+                補光燈：關
+              </button>
+              <button onclick="toggleZoom()" id="zoom-btn" class="px-3 py-1 rounded-full text-xs font-bold theme-sub cursor-pointer">
+                200% 放大
+              </button>
+              <button onclick="toggleGrid()" id="grid-btn" class="px-3 py-1 rounded-full text-xs font-bold theme-sub cursor-pointer">
+                五官線：開
+              </button>
+            </div>
+          </div>
+
+          <div id="cam-error-banner" class="hidden mb-3 p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-400"></div>
+
+          <!-- 視訊與模擬鏡畫面 -->
+          <div id="mirror-viewport" class="relative h-80 md:h-96 rounded-2xl overflow-hidden flex items-center justify-center bg-slate-900 transition-all">
+            <video id="webcam-video" autoplay playsinline muted class="hidden w-full h-full object-cover transition-transform duration-300" style="transform: scaleX(-1);"></video>
+
+            <div id="mirror-fallback" class="text-center transition-transform duration-300 select-none">
+              <div class="text-7xl mb-3">👩🏻✨</div>
+              <p class="text-white/80 text-xs px-4">點擊上方「開啟真實鏡子鏡頭」啟用 WebRTC 前鏡頭，或直接測試五官比例導引線</p>
+            </div>
+
+            <!-- AR 五官黃金比例 SVG 輔助網格 -->
+            <svg id="ar-face-grid" viewBox="0 0 400 300" class="absolute inset-0 w-full h-full pointer-events-none opacity-80">
+              <line x1="200" y1="25" x2="200" y2="275" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="105" y1="115" x2="295" y2="115" stroke="#ff4d8d" stroke-width="1.3" stroke-dasharray="5 3" />
+              <path d="M 135 138 Q 155 132 175 138 L 120 132" fill="none" stroke="#fde047" stroke-width="1.6" />
+              <path d="M 265 138 Q 245 132 225 138 L 280 132" fill="none" stroke="#fde047" stroke-width="1.6" />
+              <path d="M 186 118 Q 192 145 188 175" fill="none" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="3 3" />
+              <path d="M 214 118 Q 208 145 212 175" fill="none" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="3 3" />
+              <text x="200" y="286" text-anchor="middle" fill="#ffffff" font-size="10">AR 黃金比例線：紅線眉峰齊平 · 黃線眼尾上揚 15° · 紫線鼻影雙 C 區</text>
+            </svg>
+
+            <button onclick="alert('已建立「2.4 雙人同步美妝室」房間代碼 #TB-2026！分享給好友即可開啟分割畫面同步化妝與漫畫分鏡合照。')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 text-gray-900 text-xs font-bold shadow cursor-pointer">
+              <i class="fa-solid fa-user-group mr-1 text-pink-500"></i>2.4 雙人連線室
+            </button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold opacity-75">2.2 三段環境色溫模擬：</span>
+            <div class="flex gap-2">
+              <button onclick="setTempFilter('brightness(1.05) contrast(1.02)')" class="px-3 py-1 rounded-lg text-xs theme-sub cursor-pointer">🏢 辦公室冷白光</button>
+              <button onclick="setTempFilter('sepia(0.25) brightness(1.02) saturate(1.15)')" class="px-3 py-1 rounded-lg text-xs theme-sub cursor-pointer">☕ 咖啡廳暖黃光</button>
+              <button onclick="setTempFilter('brightness(1.12) contrast(1.08) saturate(1.1)')" class="px-3 py-1 rounded-lg text-xs theme-sub cursor-pointer">☀️ 戶外自然陽光</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. AI 隨身顧問與宅基地 ==================== -->
+    <section id="tab-3" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="theme-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold mb-1">3.1 AI 逛街避雷問答室（連動個人四季色卡）</h2>
+            <p class="text-xs opacity-75 mb-3">輸入任何商品顏色或款式，系統會自動比對你在「0. AI 診斷」設定的四季色卡：</p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button onclick="quickAsk('土橘色爛番茄唇釉')" class="px-2.5 py-1 rounded-full text-[11px] theme-sub cursor-pointer">測試：土橘色唇釉</button>
+              <button onclick="quickAsk('煙燻玫瑰豆沙腮紅')" class="px-2.5 py-1 rounded-full text-[11px] theme-sub cursor-pointer">測試：煙燻玫瑰腮紅</button>
+              <button onclick="quickAsk('螢光黃色針織上衣')" class="px-2.5 py-1 rounded-full text-[11px] theme-sub cursor-pointer">測試：螢光黃上衣</button>
+            </div>
+            <div class="space-y-3 mb-4 max-h-56 overflow-y-auto" id="chat-box">
+              <div class="p-3 rounded-xl theme-sub text-xs">
+                <strong>👩🏻 朱靜 AI 顧問：</strong> 我已經讀取你的「命定美學處方籤」囉！把想買的口紅色號或衣服顏色傳給我，幫你秒判會不會顯黑踩雷。
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input id="shop-input" type="text" placeholder="輸入商品顏色或單品名稱..." class="flex-1 px-3 py-2 rounded-lg text-xs theme-sub border theme-border focus:outline-none">
+            <button onclick="askShoppingAI()" class="px-4 py-2 rounded-lg text-xs font-bold theme-accent-bg cursor-pointer">秒判避雷</button>
+          </div>
+        </div>
+
+        <div class="theme-card rounded-2xl p-6 space-y-4">
+          <h2 class="text-lg font-bold mb-1">3.2 智慧虛擬化妝包與衣櫃（一物多搭資料庫）</h2>
+          <div class="space-y-3" id="wardrobe-list"></div>
+          <div class="pt-3 border-t theme-border flex items-center justify-between text-xs">
+            <span>🔥 連續素顏保養打卡：<strong>14 天</strong></span>
+            <button onclick="alert('【15秒急救短影音】眼線畫歪不毀底妝：用扁頭刷沾取少許遮瑕膏，沿著眼線下緣平行往後拉，瞬間變身超銳利貓眼！')" class="theme-accent-text font-bold underline cursor-pointer">觀看 15 秒畫歪急救片</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 新春高中交流牆 ==================== -->
+    <section id="tab-4" class="tab-content hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold">4. 新春高中私服與美妝交流牆</h2>
+          <p class="text-xs opacity-75">分版：#內雙日系透明妝版 · #油痘肌男孩理容版 · #梨形穿搭互相拯救</p>
+        </div>
+        <button onclick="generateComicPost()" class="px-4 py-2 rounded-full text-xs font-bold theme-accent-bg cursor-pointer">
+          <i class="fa-solid fa-wand-sparkles mr-1"></i>一鍵生成今日漫畫分鏡卡
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="community-feed">
+        <div class="comic-frame rounded-2xl p-5 theme-card space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🎀</span>
+              <div>
+                <div class="font-bold text-sm">二年三班_林同學</div>
+                <div class="text-[11px] opacity-70">#夏季冷柔型 · #內雙眼妝</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded theme-sub font-bold">漫畫分鏡大卡</span>
+          </div>
+          <div class="p-4 rounded-xl theme-sub text-xs space-y-2">
+            <div class="font-bold text-sm">【今日造型秀】第一次挑戰清冷千金風！</div>
+            <p>照著魔鏡的 200% 放大功能貼了單面雙眼皮貼，搭配八字瀏海超修飾顴骨。</p>
+            <div class="pt-2 border-t theme-border flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded theme-card">唇彩：Rom&nd #25</span>
+              <span class="px-2 py-0.5 rounded theme-card">穿搭：灰藍短版針織</span>
+            </div>
+          </div>
+          <div class="flex justify-between text-xs opacity-75">
+            <span>❤️ 142 個讚</span>
+            <span>💬 28 則同款骨相討論</span>
+          </div>
+        </div>
+
+        <div class="comic-frame rounded-2xl p-5 theme-card space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏀</span>
+              <div>
+                <div class="font-bold text-sm">籃球社_陳同學</div>
+                <div class="text-[11px] opacity-70">#油痘肌男孩理容版 · #互相拯救</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 font-bold">求助中</span>
+          </div>
+          <div class="p-4 rounded-xl theme-sub text-xs space-y-2">
+            <div class="font-bold text-sm">【互相拯救】明天社團成發，黑眼圈和痘印怎麼遮才不會像戴面具？</div>
+            <p>平常只用洗面乳，求推薦修豪線的零粉感遮瑕步驟，怕流汗卡粉！</p>
+          </div>
+          <div class="flex justify-between text-xs opacity-75">
+            <span>💡 19 位同學已提供配方</span>
+            <span class="theme-accent-text font-bold cursor-pointer" onclick="alert('推薦配方：綠色校色隔離點塗泛紅痘印 ＋ 控油蜜粉輕壓定妝！')">查看最佳解法 →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 我的檔案 ==================== -->
+    <section id="tab-5" class="tab-content hidden space-y-6">
+      <div class="theme-card rounded-2xl p-6 space-y-5">
+        <div class="flex items-center gap-4 border-b theme-border pb-4">
+          <div class="w-14 h-14 rounded-full theme-sub flex items-center justify-center text-2xl">✨</div>
+          <div>
+            <h2 class="text-lg font-bold">新春高中新生 · 個人美學檔案</h2>
+            <p class="text-xs opacity-75">已解鎖稱號：<strong>完美蛻變實習生</strong> · 角色羈絆：朱靜 Lv.4 / 修豪 Lv.3</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-4 rounded-xl theme-sub">
+          <div>
+            <div class="font-bold text-sm">直男 / 新手白話文翻譯開關</div>
+            <div class="text-xs opacity-75">開啟後，將「臥蠶、眼瞼下至、鼻影雙C」即時轉譯為白話操作位置</div>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="plain-toggle" onchange="updateDiagnosis()" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-400 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-sky-500"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between p-4 rounded-xl theme-sub">
+          <div>
+            <div class="font-bold text-sm">雙軌 UI 主題切換</div>
+            <div class="text-xs opacity-75">切換「🌸 女神粉紅模式」與「🖤 男神潮流深色模式」</div>
+          </div>
+          <button onclick="toggleTheme()" class="px-4 py-2 rounded-lg text-xs font-bold theme-accent-bg cursor-pointer">切換主題</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== 擴充資料庫 (JSON) ====================
+    const SEASON_DATA = {
+      summer: {
+        badge: '韓系清冷千金風',
+        palette: [
+          { name: '煙燻玫瑰', hex: '#e89cae' },
+          { name: '灰調豆沙', hex: '#b5838d' },
+          { name: '香檳珠光', hex: '#f4dcd6', dark: true },
+          { name: '霧霾海軍藍', hex: '#4a4e69' }
+        ],
+        avoid: ['土橘色', '亮黃色', '螢光橘', '金棕色'],
+        pro: '避開高飽和橘黃色系，以低飽和灰粉打底消腫，著重「眼瞼下至」與「臥蠶立體打亮」。',
+        plain: '不要買橘色系眼影！改用灰粉色打底，把「下眼尾眼線稍微往下拉」並在「下眼皮中間塗一點亮粉」。'
+      },
+      spring: {
+        badge: '韓系元氣果汁感',
+        palette: [
+          { name: '珊瑚蜜桃', hex: '#ff8a80' },
+          { name: '奶油杏色', hex: '#ffccbc', dark: true },
+          { name: '暖茶棕', hex: '#8d6e63' },
+          { name: '燕麥奶白', hex: '#f5f5dc', dark: true }
+        ],
+        avoid: ['冷螢光粉', '死亡芭比粉', '純黑', '冷灰'],
+        pro: '選用高明度暖杏色大面積打底，著重「臥蠶香檳珠光」與水光感玻璃唇釉。',
+        plain: '選用淺橘粉色塗滿上眼皮，在「下眼皮中間塗一點亮粉」，搭配水潤感唇膏。'
+      },
+      autumn: {
+        badge: '日雜高級美拉德風',
+        palette: [
+          { name: '焦糖南瓜', hex: '#d97742' },
+          { name: '紅棕陶土', hex: '#9e4736' },
+          { name: '古銅細閃', hex: '#c69c6d' },
+          { name: '橄欖軍綠', hex: '#556b2f' }
+        ],
+        avoid: ['冷紫調', '粉藍色', '冷銀色'],
+        pro: '適合霧面絲絨質地，利用「鼻影雙C修容」與赤茶紅棕色唇膏營造高級混血骨相。',
+        plain: '適合不反光的霧面妝感，在「眉頭下方到鼻樑兩側刷陰影」讓鼻子更挺，配紅棕色口紅。'
+      },
+      winter: {
+        badge: '舞台愛豆冷酷感',
+        palette: [
+          { name: '冷調正紅', hex: '#c1121f' },
+          { name: '梅子漿果', hex: '#780000' },
+          { name: '銀白碎鑽', hex: '#e0e1dd', dark: true },
+          { name: '極致純黑', hex: '#1b263b' }
+        ],
+        avoid: ['濁調卡其', '土黃色', '淺橘色'],
+        pro: '適合高對比度妝容，強調「上揚貓眼眼線」與毛流感野生眉，搭配正紅或漿果色唇妝。',
+        plain: '眼影顏色不用多，重點是「眼尾往上勾的黑眼線」和整齊濃密的眉毛，配正紅色口紅。'
+      }
+    };
+
+    const EPISODES_DATA = {
+      jugyeong: [
+        { tag: 'EP.01 校園日常', title: '早八偽素顏突擊戰', desc: '3分鐘校色防曬 ＋ 低丸子頭碎髮修飾 ＋ 學院針織背心穿搭。', reward: '朱靜早八語音鬧鐘', occ: '🏃‍♂️ 3分鐘早八', style: '🇰🇷 韓系水光' },
+        { tag: 'WORLD TOUR · 東京澀谷', title: '原宿街拍：日系透明感對決', desc: '眼下微醺腮紅 ＋ 濕髮感公主切 ＋ 工裝降落傘褲搭配。', reward: '東京雜誌雙人合拍框', occ: '❤️ 浪漫約會', style: '🇯🇵 日系透明' }
+      ],
+      suho: [
+        { tag: 'EP.01 學霸理容', title: '零粉感高冷校草急救術', desc: '控油霧面素顏霜 ＋ 透明眉膠定型 ＋ 重磅白襯衫開襟穿搭。', reward: '修豪「還不錯」冷面語音', occ: '💼 開會報告', style: '👦🏻 男士理容' },
+        { tag: 'EP.02 圖書館約會', title: '清爽乾淨男友感穿搭公式', desc: '韓系微分碎蓋吹整 ＋ 霧面護唇膏 ＋ 學院風牛角扣大衣。', reward: '圖書館自習合拍框', occ: '❤️ 浪漫約會', style: '👦🏻 男士理容' }
+      ],
+      seojun: [
+        { tag: 'WORLD TOUR · 倫敦蘇活區', title: 'Livehouse 舞台：冷感小煙燻', desc: '灰棕眼窩暈染 ＋ 微濕感狼尾抓髮 ＋ 做舊短版騎士皮衣。', reward: '書竣重機皮衣限定造型', occ: '🪩 派對', style: '🌎 歐美 ABG' },
+        { tag: 'EP.02 街頭潮流', title: '全黑系層次感街拍攻略', desc: '下眼瞼深邃暈染 ＋ 銀飾疊戴技巧 ＋ 直筒水洗丹寧褲。', reward: '愛豆練習室合拍框', occ: '🪩 派對', style: '👦🏻 男士理容' }
+      ]
+    };
+
+    const OCCASIONS = [
+      { name: '💼 開會報告', guide: '霧面豆沙唇 ＋ 俐落低馬尾 ＋ 西裝外套', tip: '領口較高時，將長髮盤起可拉長頸部比例。' },
+      { name: '❤️ 浪漫約會', guide: '水光蜜桃妝 ＋ 法式大波浪 ＋ 針織連身裙', tip: '鎖骨處輕掃香檳珠光，提升約會氛圍感。' },
+      { name: '🏖️ 海邊防水', guide: '定妝噴霧三明治法 ＋ 編髮馬尾 ＋ 亞麻罩衫', tip: '務必使用防水睫毛打底膏防止暈染。' },
+      { name: '🪩 派對', guide: '碎鑽眼影提亮 ＋ 濕髮造型 ＋ 皮革短裙/外套', tip: '在暗光環境下加強高光與眼尾線條。' },
+      { name: '🏃‍♂️ 3分鐘早八', guide: '潤色隔離 ＋ 野生眉定型 ＋ 衛衣牛仔褲', tip: '省略眼影步驟，僅用睫毛夾夾翹即可有神。' }
+    ];
+
+    const STYLES = ['🇰🇷 韓系水光', '🇯🇵 日系透明', '🇨🇳 中式千金', '🌎 歐美 ABG', '👦🏻 男士理容'];
+
+    const WARDROBE_ITEMS = [
+      { title: '🎨 3CE 九宮格眼影盤 #OVERTAKE', detail: '① 早八消腫妝：僅用左上 2 格霧面打底 ② 約會微醺妝：疊加右下紅棕與珠光' },
+      { title: '💄 Rom&nd 果汁唇釉 #25 Bare Grape', detail: '① 偽素顏薄塗：點塗唇中央手指暈開 ② 千金玻璃唇：全唇厚塗兩層成膜' },
+      { title: '👕 280g 重磅純白短版 T-Shirt', detail: '① 梨形救星：外搭深色西裝背心＋高腰A字褲 ② 街頭疊穿：內搭長袖條紋衫＋工裝褲' }
+    ];
+
+    let currentOccasion = OCCASIONS[0];
+    let currentStyle = STYLES[0];
+
+    // ==================== 核心功能邏輯 ====================
+    function switchTab(index) {
+      document.querySelectorAll('.tab-content').forEach((el, i) => el.classList.toggle('hidden', i !== index));
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('theme-accent-text', i === index);
+        btn.classList.toggle('border-current', i === index);
+        btn.classList.toggle('border-transparent', i !== index);
+        btn.classList.toggle('opacity-70', i !== index);
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      document.getElementById('theme-toggle-text').textContent = isDark ? '🖤 男神深色 UI' : '🌸 女神粉紅 UI';
+      document.getElementById('brand-icon').textContent = isDark ? '🖤' : '🌸';
+    }
+
+    function updateDiagnosis() {
+      const skin = document.getElementById('diag-skin').value;
+      const eye = document.getElementById('diag-eye').value;
+      const body = document.getElementById('diag-body').value;
+      const isPlain = document.getElementById('plain-toggle').checked;
+
+      const data = SEASON_DATA[skin];
+      document.getElementById('diag-badge').textContent = data.badge;
+      document.getElementById('diag-avoid').textContent = '⚠️ 避雷色系：' + data.avoid.join('、');
+      document.getElementById('diag-makeup-advice').innerHTML = `<strong>妝容處方${isPlain ? '（白話版）' : ''}：</strong>${isPlain ? data.plain : data.pro}`;
+
+      const paletteEl = document.getElementById('diag-palette');
+      paletteEl.innerHTML = data.palette.map(c =>
+        `<div onclick="navigator.clipboard?.writeText('${c.hex}');alert('已複製命定色碼：${c.name} (${c.hex})')" class="h-11 rounded-lg shadow-inner flex items-center justify-center text-[10px] font-bold cursor-pointer ${c.dark ? 'text-gray-900' : 'text-white'}" style="background:${c.hex};">${c.name}</div>`
+      ).join('');
+
+      document.getElementById('diag-hair').textContent =
+        eye === 'inner' ? '八字瀏海 ＋ 鎖骨層次微捲（修飾眼周與顴骨）' :
+        eye === 'sharp' ? '俐落微分碎蓋 / 隨性大波浪（強化立體輪廓）' : '法式空氣瀏海 ＋ 慵懶低丸子頭';
+
+      document.getElementById('diag-outfit').textContent =
+        body === 'pear' ? '短版針織上衣 ＋ 高腰A字西裝長褲（拉長腿部比例 15%）' :
+        body === 'rect' ? '落肩襯衫疊穿針織背心 ＋ 抽繩工裝褲（增加腰線層次）' : '大V領垂墜感上衣 ＋ 傘狀中長裙（柔化肩線）';
+    }
+
+    function renderEpisodes(charKey) {
+      document.querySelectorAll('.story-btn').forEach(btn => {
+        btn.classList.remove('theme-sub', 'theme-border');
+        btn.classList.add('theme-card', 'border-transparent');
+      });
+      const activeBtn = document.getElementById('story-btn-' + charKey);
+      activeBtn.classList.remove('theme-card', 'border-transparent');
+      activeBtn.classList.add('theme-sub', 'theme-border');
+
+      const container = document.getElementById('episode-container');
+      container.innerHTML = EPISODES_DATA[charKey].map(ep => `
+        <div class="p-4 rounded-xl border theme-border flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded theme-sub">${ep.tag}</span>
+              <span class="text-xs theme-accent-text font-bold">獎勵：${ep.reward}</span>
+            </div>
+            <h3 class="font-bold text-base mb-1">${ep.title}</h3>
+            <p class="text-xs opacity-75 mb-4">${ep.desc}</p>
+          </div>
+          <button onclick="launchEpisodeAR('${ep.occ}', '${ep.style}')" class="w-full py-2 rounded-lg text-xs font-bold theme-accent-bg cursor-pointer">
+            帶入配方進入 AR 魔鏡跟練 <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function launchEpisodeAR(occName, styleName) {
+      const foundOcc = OCCASIONS.find(o => o.name === occName) || OCCASIONS[0];
+      currentOccasion = foundOcc;
+      currentStyle = styleName;
+      renderArControls();
+      switchTab(2);
+    }
+
+    function renderArControls() {
+      document.getElementById('occasion-list').innerHTML = OCCASIONS.map(o => `
+        <button onclick="selectOccasion('${o.name}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${currentOccasion.name === o.name ? 'theme-accent-bg' : 'theme-sub'}">${o.name}</button>
+      `).join('');
+
+      document.getElementById('style-list').innerHTML = STYLES.map(s => `
+        <button onclick="selectStyle('${s}')" class="px-2.5 py-1 rounded text-xs cursor-pointer ${currentStyle === s ? 'theme-accent-bg font-bold' : 'theme-sub'}">${s}</button>
+      `).join('');
+
+      document.getElementById('mirror-title').textContent = `${camActive ? 'WebRTC 真實前鏡頭鏡像中' : 'AR 模擬魔鏡'} · ${currentStyle}`;
+      document.getElementById('ar-combo-summary').innerHTML = `<strong>目前組合（${currentOccasion.name}）：</strong>${currentOccasion.guide}`;
+      document.getElementById('ar-hair-outfit-tip').textContent = '一體化避雷提示：' + currentOccasion.tip;
+    }
+
+    function selectOccasion(name) {
+      currentOccasion = OCCASIONS.find(o => o.name === name);
+      renderArControls();
+    }
+
+    function selectStyle(style) {
+      currentStyle = style;
+      renderArControls();
+    }
+
+    // ==================== WebRTC 真實攝影機控制 ====================
+    let camActive = false;
+    let ringLight = false;
+    let zoomed = false;
+    let gridVisible = true;
+    let currentFilter = 'brightness(1.05)';
+
+    async function toggleCamera() {
+      const video = document.getElementById('webcam-video');
+      const fallback = document.getElementById('mirror-fallback');
+      const btn = document.getElementById('cam-btn');
+      const dot = document.getElementById('cam-dot');
+      const errBanner = document.getElementById('cam-error-banner');
+
+      if (camActive) {
+        if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+        video.srcObject = null;
+        video.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        camActive = false;
+        btn.innerHTML = '<i class="fa-solid fa-camera mr-1"></i>開啟真實鏡子鏡頭';
+        dot.classList.replace('bg-green-500', 'bg-amber-500');
+        renderArControls();
+        return;
+      }
+
+      errBanner.classList.add('hidden');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        video.srcObject = stream;
+        video.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        camActive = true;
+        btn.innerHTML = '<i class="fa-solid fa-video-slash mr-1"></i>關閉前鏡頭';
+        dot.classList.replace('bg-amber-500', 'bg-green-500');
+        renderArControls();
+      } catch (e) {
+        errBanner.textContent = '無法存取前鏡頭（請確認瀏覽器相機權限或 HTTPS 環境），目前維持 AR 模擬鏡模式。';
+        errBanner.classList.remove('hidden');
+      }
+    }
+
+    function toggleRingLight() {
+      ringLight = !ringLight;
+      document.getElementById('mirror-viewport').classList.toggle('ring-light-active', ringLight);
+      document.getElementById('ring-btn').textContent = ringLight ? '補光燈：開' : '補光燈：關';
+    }
+
+    function toggleZoom() {
+      zoomed = !zoomed;
+      const scaleVal = zoomed ? '1.75' : '1';
+      document.getElementById('webcam-video').style.transform = `scaleX(-1) scale(${scaleVal})`;
+      document.getElementById('mirror-fallback').style.transform = `scale(${scaleVal})`;
+      document.getElementById('zoom-btn').textContent = zoomed ? '還原 100%' : '200% 放大';
+    }
+
+    function toggleGrid() {
+      gridVisible = !gridVisible;
+      document.getElementById('ar-face-grid').classList.toggle('hidden', !gridVisible);
+      document.getElementById('grid-btn').textContent = gridVisible ? '五官線：開' : '五官線：關';
+    }
+
+    function setTempFilter(filterStr) {
+      currentFilter = filterStr;
+      document.getElementById('webcam-video').style.filter = filterStr;
+      document.getElementById('mirror-fallback').style.filter = filterStr;
+    }
+
+    // ==================== AI 逛街問答室 (連動四季色卡) ====================
+    function quickAsk(text) {
+      document.getElementById('shop-input').value = text;
+      askShoppingAI();
+    }
+
+    function askShoppingAI() {
+      const input = document.getElementById('shop-input');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const skin = document.getElementById('diag-skin').value;
+      const seasonInfo = SEASON_DATA[skin];
+      const box = document.getElementById('chat-box');
+
+      box.innerHTML += `<div class="p-3 rounded-xl theme-accent-bg text-xs ml-8"><strong>我：</strong>${val}</div>`;
+
+      const hitAvoid = seasonInfo.avoid.find(color => val.includes(color.replace('調', '').replace('色', '')));
+      let reply = `✅ 通過檢測！這款「${val}」與你的【${seasonInfo.badge}】處方籤高度契合，可以放心入手！`;
+      if (hitAvoid || val.includes('橘') && (skin === 'summer' || skin === 'winter')) {
+        reply = `⚠️ 避雷警報！你目前設定的基因是「${seasonInfo.badge}」，避雷清單包含【${seasonInfo.avoid.join('、')}】，這款容易顯暗沉，建議改選「${seasonInfo.palette[0].name}」替代！`;
+      }
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-3 rounded-xl theme-sub text-xs mr-8"><strong>👩🏻 朱靜 AI 顧問：</strong>${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+
+      input.value = '';
+    }
+
+    function generateComicPost() {
+      const feed = document.getElementById('community-feed');
+      const badge = document.getElementById('diag-badge').textContent;
+      const newCard = `
+        <div class="comic-frame rounded-2xl p-5 theme-card space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">✨</span>
+              <div>
+                <div class="font-bold text-sm">新春高中新生（我）</div>
+                <div class="text-[11px] opacity-70">#${badge} · #剛剛發布</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded theme-accent-bg font-bold">NEW 漫畫大卡</span>
+          </div>
+          <div class="p-4 rounded-xl theme-sub text-xs space-y-2">
+            <div class="font-bold text-sm">【今日造型秀】${currentOccasion.name} × ${currentStyle}</div>
+            <p>剛用 AR 魔鏡完成全套搭配：${currentOccasion.guide}！</p>
+          </div>
+          <div class="flex justify-between text-xs opacity-75">
+            <span>❤️ 1 個讚</span>
+            <span>已同步分享至 IG 限動</span>
+          </div>
+        </div>
+      `;
+      feed.insertAdjacentHTML('afterbegin', newCard);
+    }
+
+    // 初始化所有動態區塊
+    updateDiagnosis();
+    renderEpisodes('jugyeong');
+    renderArControls();
+    document.getElementById('wardrobe-list').innerHTML = WARDROBE_ITEMS.map(item => `
+      <div class="p-3.5 rounded-xl theme-sub text-xs space-y-1">
+        <div class="font-bold">${item.title}</div>
+        <p class="opacity-80">${item.detail}</p>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
